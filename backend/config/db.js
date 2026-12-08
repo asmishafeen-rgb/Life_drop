@@ -1,0 +1,22 @@
+// MongoDB connection configuration will be implemented in Phase 2.
+const mongoose = require('mongoose')
+
+async function connectDatabase() {
+  const mongoUri = process.env.MONGODB_URI
+
+  if (!mongoUri) {
+    throw new Error('MONGODB_URI is not configured')
+  }
+
+  await mongoose.connect(mongoUri)
+  console.log(`MongoDB connected: ${mongoose.connection.host}`)
+}
+
+async function disconnectDatabase() {
+  await mongoose.disconnect()
+}
+
+module.exports = {
+  connectDatabase,
+  disconnectDatabase,
+}
